@@ -191,7 +191,7 @@ CARDS = [
 
 # (number, region, bold lead, rest)
 BRIEFS = [
-    (14, "ME", "Netanyahu offers a rotation", " — Eisenkot first as PM, Netanyahu second; Likud gets 24 hours to prove it is real. Reuters"),
+    (14, "ME", "Netanyahu offers a rotation", " — Eisenkot first as PM, Netanyahu second; Likud gets 24 hours to prove it real. Reuters"),
     (15, "ME", "Lapid rejects the offer", " — “yet another transparent con”; Bennett calls testing it the right move. CNN"),
     (16, "EU", "Nizhyn toll confirmed", " — Friday's strike killed 7, hurt 7; the toll was set Saturday after the rubble search. AP"),
     (17, "OC", "All Blacks beat England 26–8", " — at Twickenham, third place in the Nations Championship, a week after a record loss. Reuters"),
@@ -297,15 +297,16 @@ def scene_taiwan_seats(x, y):
 
 def scene_victoria(x, y, w, h):
     vgrad(x, y, w, h, (52, 66, 102), (196, 178, 150))
-    # parliament, scaled to fit the band: steps, columns, entablature, dome
+    # parliament: all verticals scale with u so the building fits any band
     cx, base = x + w * 0.5, y + h
-    rect(cx - 40, base - 4, 80, 4, fill=(216, 205, 178))
-    rect(cx - 34, base - 13, 68, 9, fill=(228, 218, 192))
+    u = h / 42
+    rect(cx - 40, base - 4 * u, 80, 4 * u, fill=(216, 205, 178))
+    rect(cx - 34, base - 13 * u, 68, 9 * u, fill=(228, 218, 192))
     for i in range(5):
-        rect(cx - 30 + i * 12.5, base - 22, 4.5, 9, fill=(236, 228, 204))
-    rect(cx - 34, base - 25, 68, 3.5, fill=(216, 205, 178))
-    ellipse(cx - 12, base - 38, 24, 14, fill=(96, 128, 108))
-    rect(cx - 0.8, base - 42, 1.8, 5, fill=(60, 60, 60))
+        rect(cx - 30 + i * 12.5, base - 22 * u, 4.5, 9 * u, fill=(236, 228, 204))
+    rect(cx - 34, base - 25 * u, 68, 3.5 * u, fill=(216, 205, 178))
+    ellipse(cx - 12, base - 38 * u, 24, 14 * u, fill=(96, 128, 108))
+    rect(cx - 0.8, base - 42 * u, 1.8, 4 * u, fill=(60, 60, 60))
     # crowd dots
     rng = random.Random(7)
     for _ in range(26):
@@ -329,11 +330,12 @@ def scene_drones(x, y, w, h):
 def scene_myanmar(x, y, w, h):
     vgrad(x, y, w, h, (226, 190, 130), (240, 214, 160))
     sun(x + w * 0.16, y + h * 0.32, 8, c=(246, 190, 96))
-    # pagoda tiers, scaled to fit the band
+    # pagoda tiers, verticals scaled by u to fit the band
     cx, base = x + w * 0.30, y + h
+    u = h / 36
     for i, twd in enumerate([40, 31, 22, 14]):
-        rect(cx - twd / 2, base - 6 - i * 5.5, twd, 5.5, fill=(146, 104, 52))
-    poly([(cx - 4, base - 28), (cx + 4, base - 28), (cx, base - 33)], fill=(120, 84, 40))
+        rect(cx - twd / 2, base - (6 + i * 5.5) * u, twd, 5.5 * u, fill=(146, 104, 52))
+    poly([(cx - 4, base - 28 * u), (cx + 4, base - 28 * u), (cx, base - 33 * u)], fill=(120, 84, 40))
     # plane + smoke trail
     px, py = x + w * 0.66, y + h * 0.26
     poly([(px, py), (px + 20, py + 4), (px, py + 8)], fill=(52, 54, 60))
@@ -407,8 +409,8 @@ def scene_tirana(x, y, w, h):
     # red flags
     for fx in (0.16, 0.34, 0.50):
         fx = x + w * fx
-        line([(fx, y + h - 16), (fx, y + h - 34)], fill=(30, 30, 30), width=1.3)
-        poly([(fx, y + h - 34), (fx + 12, y + h - 30), (fx, y + h - 26)], fill=(206, 42, 38))
+        line([(fx, y + h * 0.45), (fx, y + h * 0.06)], fill=(30, 30, 30), width=1.3)
+        poly([(fx, y + h * 0.06), (fx + 12, y + h * 0.17), (fx, y + h * 0.28)], fill=(206, 42, 38))
     # water cannon arc from right
     import math
     pts = []
@@ -458,11 +460,11 @@ def scene_macys(x, y, w, h):
     skyline(x, y + h, w, 13, c=(88, 100, 124), hmax=24)
     # balloon: big striped oval + basket of handlers
     bx, by = x + w * 0.40, y + h * 0.04
-    ellipse(bx, by, 52, 30, fill=(214, 62, 52))
-    ellipse(bx + 8, by, 12, 30, fill=(240, 130, 60))
-    ellipse(bx + 34, by, 12, 30, fill=(240, 130, 60))
+    ellipse(bx, by, 52, h * 0.84, fill=(214, 62, 52))
+    ellipse(bx + 8, by, 12, h * 0.84, fill=(240, 130, 60))
+    ellipse(bx + 34, by, 12, h * 0.84, fill=(240, 130, 60))
     for gx in (bx + 8, bx + 26, bx + 44):
-        line([(gx, by + 29), (gx - 4, y + h - 4)], fill=(60, 60, 66), width=1)
+        line([(gx, by + h * 0.82), (gx - 4, y + h - 4)], fill=(60, 60, 66), width=1)
     for i in range(4):
         ellipse(bx + 2 + i * 13, y + h - 7, 3.6, 3.6, fill=(30, 32, 38))
 
@@ -606,19 +608,19 @@ CW = 1024 - 2 * M
 
 def grid_card(x, y, c, w=243, h=126):
     rect(x, y, w, h, fill=CARD, outline=LINE, width=1)
-    SCENES[c["scene"]](x + 3, y + 3, w - 6, 34)
-    badge(x + 7, y + 7, c["n"], r=8)
-    text(x + 8, y + 42, c["kicker"], sans_b(8.5), fill=NAVY)
+    SCENES[c["scene"]](x + 3, y + 3, w - 6, 28)
+    badge(x + 7, y + 6, c["n"], r=8)
+    text(x + 8, y + 36, c["kicker"], sans_b(8.5), fill=NAVY)
     cw_ = tw(c["label"], sans_b(8)) + 10
-    chip(x + w - 8 - cw_, y + 40, c["label"])
-    yy = y + 55
-    for ln in wrap(c["headline"], serif_b(14.5), w - 16)[:2]:
-        text(x + 8, yy, ln, serif_b(14.5), fill=INK)
-        yy += 17
-    yy = y + 92
-    for ln in wrap(c["deck"], sans(9.8), w - 16)[:3]:
-        text(x + 8, yy, ln, sans(9.8), fill=(52, 50, 46))
-        yy += 10.8
+    chip(x + w - 8 - cw_, y + 34, c["label"])
+    yy = y + 49
+    for ln in wrap(c["headline"], serif_b(16), w - 16)[:2]:
+        text(x + 8, yy, ln, serif_b(16), fill=INK)
+        yy += 18.5
+    yy = y + 89
+    for ln in wrap(c["deck"], sans(10.3), w - 16)[:3]:
+        text(x + 8, yy, ln, sans(10.3), fill=(52, 50, 46))
+        yy += 11.3
 
 def build():
     # ---- top band
@@ -740,28 +742,28 @@ def build():
     for i, (n, _r, lead, rest) in enumerate(BRIEFS):
         bx = colx[i // 9]
         by = BY + 48 + (i % 9) * 21
-        text(bx, by, str(n), sans_b(9.5), fill=RED)
+        text(bx, by, str(n), sans_b(10), fill=RED)
         lx = bx + 17
-        text(lx, by, lead, sans_b(9.5), fill=INK)
+        text(lx, by, lead, sans_b(10), fill=INK)
         # wrap the rest: first line fills what is left after the lead
         words = rest.split()
-        avail1 = colw - 17 - tw(lead, sans_b(9.5)) - 4
+        avail1 = colw - 17 - tw(lead, sans_b(10)) - 4
         cur, li = "", 0
         for wd in words:
             t = (cur + " " + wd).strip()
             limit = avail1 if li == 0 else colw - 17
-            if tw(t, sans(9.5)) <= limit or not cur:
+            if tw(t, sans(10)) <= limit or not cur:
                 cur = t
             else:
-                xoff = lx + tw(lead, sans_b(9.5)) + 4 if li == 0 else lx
-                text(xoff, by + li * 10.5, cur, sans(9.5), fill=(52, 50, 46))
+                xoff = lx + tw(lead, sans_b(10)) + 4 if li == 0 else lx
+                text(xoff, by + li * 10.2, cur, sans(10), fill=(52, 50, 46))
                 li += 1
                 cur = wd
                 if li > 1:
                     break
         if cur and li <= 1:
-            xoff = lx + tw(lead, sans_b(9.5)) + 4 if li == 0 else lx
-            text(xoff, by + li * 10.5, cur, sans(9.5), fill=(52, 50, 46))
+            xoff = lx + tw(lead, sans_b(10)) + 4 if li == 0 else lx
+            text(xoff, by + li * 10.2, cur, sans(10), fill=(52, 50, 46))
 
     # ---- date check
     DY = 950
